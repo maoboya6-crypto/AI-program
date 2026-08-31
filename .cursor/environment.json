@@ -1,15 +1,11 @@
 {
   "name": "AI-program",
-  "build": {
-    "dockerfile": "Dockerfile",
-    "context": "."
-  },
   "user": "ubuntu",
-  "install": "python3 -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -r requirements.txt",
+  "install": "python3 -m pip install --user --break-system-packages --upgrade pip\npython3 -m pip install --user --break-system-packages -r requirements.txt",
   "terminals": [
     {
       "name": "server",
-      "command": ".venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 8000"
+      "command": "python3 -m uvicorn app.main:app --host 0.0.0.0 --port 8000"
     }
   ],
   "ports": [8000]

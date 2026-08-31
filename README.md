@@ -22,6 +22,8 @@ walker, so no `eval` is used.
 
 ## Local development
 
+Using a virtual environment (recommended for local machines):
+
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip
@@ -29,6 +31,14 @@ python3 -m venv .venv
 
 # Run the dev server
 .venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+The Cloud Agent environment (see `.cursor/environment.json`) installs into the
+user site instead, which needs no `python3-venv` system package:
+
+```bash
+python3 -m pip install --user --break-system-packages -r requirements.txt
+python3 -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
 Then open http://localhost:8000.
